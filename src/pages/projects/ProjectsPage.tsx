@@ -1,7 +1,9 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import Footer from '../../components/Footer'
 import { projects, type Project } from '../../data/projects'
 import { TransitionLink } from '../../lib/transition-link'
+import ProjectDetailContent from './ProjectDetailContent'
 
 const ArrowIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -13,6 +15,13 @@ const ExternalIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M7 17L17 7" />
     <path d="M10 7h7v7" />
+  </svg>
+)
+
+const DetailExternalIcon = () => (
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M7 17 17 7" />
+    <path d="M8 7h9v9" />
   </svg>
 )
 
@@ -52,7 +61,7 @@ function ProjectButton({
   )
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, onDetail }: { project: Project; onDetail: (project: Project) => void }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[30px] border border-[#E8DDD9] bg-white/95 shadow-[0_18px_48px_rgba(122,15,22,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(122,15,22,0.1)]">
       <div className="overflow-hidden border-b border-[#EFE4E0] bg-[#f8f3f1]">
@@ -106,14 +115,24 @@ function ProjectCard({ project }: { project: Project }) {
               Source
             </ProjectButton>
           ) : null}
-          <ProjectButton href={`/projects/${project.slug}`}>Detail</ProjectButton>
+          <button type="button" onClick={() => onDetail(project)} className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#E8DDD9] bg-white px-4 py-2 font-sans text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:border-burgundy hover:text-burgundy sm:w-auto">Detail <ArrowIcon /></button>
         </div>
       </div>
     </article>
   )
 }
 
-export default function ProjectsPage() {
+export default function ProjectsPage({ initialSlug }: { initialSlug?: string } = {}) {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(() => projects.find((item) => item.slug === initialSlug) ?? null)
+  useEffect(() => { setSelectedProject(projects.find((item) => item.slug === initialSlug) ?? null) }, [initialSlug])
+  useEffect(() => {
+    if (!selectedProject) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setSelectedProject(null) }
+    window.addEventListener('keydown', onKeyDown)
+    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', onKeyDown) }
+  }, [selectedProject])
   return (
     <div className="page-shell page-enter min-h-screen bg-[linear-gradient(180deg,#fffdfc_0%,#fff7f6_100%)] text-gray-900">
       <main className="relative overflow-hidden">
@@ -150,11 +169,25 @@ export default function ProjectsPage() {
         <section id="projects" className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-3">
             {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard key={project.id} project={project} onDetail={setSelectedProject} />
             ))}
           </div>
         </section>
       </main>
+
+      {selectedProject ? createPortal(
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 px-3 py-3 backdrop-blur-sm sm:px-6 sm:py-6" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null) }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#E8DDD9] bg-white shadow-[0_30px_100px_rgba(0,0,0,0.35)] sm:max-h-[calc(100dvh-3rem)] sm:rounded-[28px]">
+            <header className="flex shrink-0 items-start justify-between gap-4 border-b border-[#EFE7E4] px-5 py-4 sm:px-8 sm:py-6">
+              <div className="min-w-0"><p className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-burgundy">{selectedProject.category} · {selectedProject.year}</p><h2 id="project-dialog-title" className="mt-1 font-serif text-[clamp(1.5rem,5vw,2.5rem)] font-semibold leading-tight text-gray-950">{selectedProject.title}</h2><p className="mt-2 max-w-[70ch] font-sans text-sm leading-6 text-gray-600 sm:text-base sm:leading-7">{selectedProject.desc}</p>
+                <div className="mt-4 flex flex-wrap gap-2"><a href={selectedProject.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-burgundy px-4 py-2 font-sans text-sm font-semibold text-white hover:bg-burgundy-900">Open Demo <DetailExternalIcon /></a>{selectedProject.sourceUrl && <a href={selectedProject.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[#E8DDD9] px-4 py-2 font-sans text-sm font-semibold text-gray-800 hover:border-burgundy hover:text-burgundy">Open Source <DetailExternalIcon /></a>}</div>
+              </div>
+              <button type="button" onClick={() => setSelectedProject(null)} aria-label="Close project details" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8DDD9] text-xl text-gray-600 hover:border-burgundy hover:text-burgundy">×</button>
+            </header>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-8 sm:py-7"><ProjectDetailContent project={selectedProject} /></div>
+          </section>
+        </div>, document.body
+      ) : null}
 
       <Footer />
     </div>
