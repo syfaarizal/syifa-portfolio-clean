@@ -49,7 +49,7 @@ export default function Day3Page() {
 
         <p>My first attempt looked like this:</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const num1 = prompt("Enter first number");
 const num2 = prompt("Enter second number");
 const num1 = prompt("Enter operator (+, -, *, /)");`}
@@ -69,7 +69,7 @@ const num1 = prompt("Enter operator (+, -, *, /)");`}
           <code> prompt()</code> are strings, not numbers.
         </p>
 
-        <CodeBlock lang="Number Conversion" langIcon="fab fa-js">
+        <CodeBlock lang="Number Conversion" langIcon="js">
 {`const number1 = parseFloat(num1);
 const number2 = parseFloat(num2);
 
@@ -95,7 +95,7 @@ let result;`}
           conditional statements.
         </p>
 
-        <CodeBlock lang="If Else Implementation" langIcon="fab fa-js">
+        <CodeBlock lang="If Else Implementation" langIcon="js">
 {`const num1 = prompt("Enter first number");
 const num2 = prompt("Enter second number");
 const operator = prompt("Enter operator (+, -, *, /)");
@@ -128,7 +128,7 @@ if (operator === "+") {
         <HighlightBox>
           <p>I wanted the calculator to support decimal numbers too.</p>
 
-          <CodeBlock lang="Conversion Example" langIcon="fas fa-question-circle">
+          <CodeBlock lang="Conversion Example" langIcon="question">
 {`const number1 = parseFloat(num1);
 const number2 = parseFloat(num2);`}
           </CodeBlock>
@@ -148,7 +148,7 @@ const number2 = parseFloat(num2);`}
           To make the calculator more reliable, I added validation before performing any operation.
         </p>
 
-        <CodeBlock lang="Validation Check" langIcon="fab fa-js">
+        <CodeBlock lang="Validation Check" langIcon="js">
 {`if (isNaN(number1) || isNaN(number2)) {
   console.log("Input is not a valid number!");
 }`}
@@ -167,7 +167,7 @@ const number2 = parseFloat(num2);`}
           switch statement.
         </p>
 
-        <CodeBlock lang="Switch Statement" langIcon="fab fa-js">
+        <CodeBlock lang="Switch Statement" langIcon="js">
 {`switch(operator) {
   case "+":
     result = number1 + number2;
@@ -198,7 +198,7 @@ const number2 = parseFloat(num2);`}
           loop so users could perform multiple calculations without refreshing the page.
         </p>
 
-        <CodeBlock lang="Function + Loop" langIcon="fab fa-js">
+        <CodeBlock lang="Function + Loop" langIcon="js">
 {`let continueCalc = true;
 
 while (continueCalc) {

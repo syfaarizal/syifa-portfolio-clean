@@ -74,7 +74,7 @@ export default function Js2Page() {
           </b>
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`if (condition) {
   // runs if true
 } else {
@@ -84,7 +84,7 @@ export default function Js2Page() {
 
         <p>Real-life example:</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let age = 18;
 
 if (age >= 17) {
@@ -144,7 +144,7 @@ if (age >= 17) {
           </tbody>
         </table>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`console.log(5 === "5"); // false
 console.log(5 === 5);   // true`}
         </CodeBlock>
@@ -187,7 +187,7 @@ console.log(5 === 5);   // true`}
           </tbody>
         </table>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let age = 20;
 let hasTicket = true;
 
@@ -208,7 +208,7 @@ if (age >= 17 && hasTicket) {
           keeps things readable.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let day = "Monday";
 
 switch (day) {
@@ -239,7 +239,7 @@ switch (day) {
           for loop
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`for (let i = 1; i <= 5; i++) {
   console.log("Count:", i);
 }`}
@@ -249,7 +249,7 @@ switch (day) {
           while loop
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let count = 1;
 
 while (count <= 3) {
@@ -262,7 +262,7 @@ while (count <= 3) {
           do while loop
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let num = 1;
 
 do {
@@ -281,7 +281,7 @@ do {
           Odd / Even Check
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let number = 7;
 
 if (number % 2 === 0) {
@@ -295,7 +295,7 @@ if (number % 2 === 0) {
           Multiple Check
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let num = 20;
 
 if (num % 5 === 0) {
@@ -311,7 +311,7 @@ if (num % 5 === 0) {
           Mini Program: Cinema Ticket
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let age = 19;
 let money = 50000;
 

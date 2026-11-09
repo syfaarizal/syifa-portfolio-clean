@@ -1,6 +1,6 @@
 import Footer from '../../components/Footer'
 import { blogSections, type BlogPost } from '../../data/blog'
-import { navigateWithTransition } from '../../lib/navigation'
+import { TransitionLink } from '../../lib/transition-link'
 
 const ArrowIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -69,14 +69,13 @@ export default function BlogPage() {
 
         <section className="relative mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pt-10 lg:px-8">
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <button
-              type="button"
-              onClick={() => navigateWithTransition('/')}
+            <TransitionLink
+              href="/"
               className="inline-flex items-center gap-2 self-start rounded-full border border-[#E6DAD7] bg-white/90 px-4 py-2 font-sans text-sm font-semibold text-gray-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-burgundy hover:text-burgundy"
             >
               <ArrowIcon />
               Back to Home
-            </button>
+            </TransitionLink>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">

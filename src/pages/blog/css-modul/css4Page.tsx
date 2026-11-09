@@ -105,7 +105,7 @@ export default function Css4Page() {
           </tbody>
         </table>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`button:hover {
   background-color: hotpink;
   color: white;
@@ -144,7 +144,7 @@ export default function Css4Page() {
           </tbody>
         </table>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`h1::after {
   content: " 🚀";
   color: orange;
@@ -165,7 +165,7 @@ export default function Css4Page() {
           Creates smooth effects when properties change.
         </p>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.box {
   transition: all 0.3s ease;
 }
@@ -188,7 +188,7 @@ export default function Css4Page() {
           Creates repeating/regular movement using keyframes.
         </p>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`@keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -241,7 +241,7 @@ export default function Css4Page() {
           </tbody>
         </table>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.container {
   width: 80vw;
   font-size: 1.2rem;
@@ -265,7 +265,7 @@ export default function Css4Page() {
           different screen sizes.
         </p>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`@media (max-width: 600px) {
   h1 {
     font-size: 24px;

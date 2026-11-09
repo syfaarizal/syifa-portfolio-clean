@@ -45,7 +45,7 @@ export default function Day6Page() {
           or special cases such as multiples of 10 while practicing conditional logic.
         </p>
 
-        <CodeBlock lang="Example Output" langIcon="fab fa-js">
+        <CodeBlock lang="Example Output" langIcon="js">
 {`Enter a number: 27
 ➡️ 27 is an odd number 🔹
 
@@ -69,7 +69,7 @@ Enter a number: 30
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Basic Implementation</h2>
 
-        <CodeBlock lang="Initial Version" langIcon="fab fa-js">
+        <CodeBlock lang="Initial Version" langIcon="js">
 {`const input = parseInt(prompt("Enter a number:"));
 
 if (isNaN(input)) {
@@ -97,7 +97,7 @@ if (isNaN(input)) {
           </p>
         </HighlightBox>
 
-        <CodeBlock lang="Enhanced Condition" langIcon="fab fa-js">
+        <CodeBlock lang="Enhanced Condition" langIcon="js">
 {`else if (input % 10 === 0 && input % 2 === 0)`}
         </CodeBlock>
       </section>
@@ -105,7 +105,7 @@ if (isNaN(input)) {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Version With Special Logic</h2>
 
-        <CodeBlock lang="With Special Case" langIcon="fab fa-js">
+        <CodeBlock lang="With Special Case" langIcon="js">
 {`const input = parseInt(prompt("Enter a number:"));
 
 if (isNaN(input)) {
@@ -128,7 +128,7 @@ if (isNaN(input)) {
           for input until the user decides to quit.
         </p>
 
-        <CodeBlock lang="Interactive Version" langIcon="fab fa-js">
+        <CodeBlock lang="Interactive Version" langIcon="js">
 {`let input;
 
 while (true) {
@@ -157,7 +157,7 @@ while (true) {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Final Version</h2>
 
-        <CodeBlock lang="Complete Solution" langIcon="fab fa-js">
+        <CodeBlock lang="Complete Solution" langIcon="js">
 {`let input;
 
 while (true) {

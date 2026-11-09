@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react'
-import { useState } from 'react'
 import Footer from '../../components/Footer'
-import ProjectDetailModal from './ProjectDetailModal'
 import { projects, type Project } from '../../data/projects'
-import { navigateWithTransition } from '../../lib/navigation'
+import { TransitionLink } from '../../lib/transition-link'
 
 const ArrowIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -22,12 +20,12 @@ function ProjectButton({
   href,
   children,
   variant = 'ghost',
-  onClick,
+  external = false,
 }: {
-  href?: string
+  href: string
   children: ReactNode
   variant?: 'primary' | 'ghost'
-  onClick?: () => void
+  external?: boolean
 }) {
   const base =
     'inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 font-sans text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 sm:w-auto'
@@ -37,7 +35,7 @@ function ProjectButton({
       ? 'bg-burgundy text-white hover:bg-burgundy-900'
       : 'border border-[#E8DDD9] bg-white text-gray-800 hover:border-burgundy hover:text-burgundy'
 
-  if (href) {
+  if (external) {
     return (
       <a href={href} target="_blank" rel="noreferrer" className={`${base} ${classes}`}>
         {children}
@@ -47,20 +45,14 @@ function ProjectButton({
   }
 
   return (
-    <button type="button" onClick={onClick} className={`${base} ${classes}`}>
+    <a href={href} className={`${base} ${classes}`}>
       {children}
       <ArrowIcon />
-    </button>
+    </a>
   )
 }
 
-function ProjectCard({
-  project,
-  onDetail,
-}: {
-  project: Project
-  onDetail: (project: Project) => void
-}) {
+function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[30px] border border-[#E8DDD9] bg-white/95 shadow-[0_18px_48px_rgba(122,15,22,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(122,15,22,0.1)]">
       <div className="overflow-hidden border-b border-[#EFE4E0] bg-[#f8f3f1]">
@@ -106,11 +98,15 @@ function ProjectCard({
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          <ProjectButton href={project.demoUrl} variant="primary">
+          <ProjectButton href={project.demoUrl} variant="primary" external>
             Demo
           </ProjectButton>
-          {project.sourceUrl ? <ProjectButton href={project.sourceUrl}>Source</ProjectButton> : null}
-          <ProjectButton onClick={() => onDetail(project)}>Detail</ProjectButton>
+          {project.sourceUrl ? (
+            <ProjectButton href={project.sourceUrl} external>
+              Source
+            </ProjectButton>
+          ) : null}
+          <ProjectButton href={`/projects/${project.slug}`}>Detail</ProjectButton>
         </div>
       </div>
     </article>
@@ -118,8 +114,6 @@ function ProjectCard({
 }
 
 export default function ProjectsPage() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-
   return (
     <div className="page-shell page-enter min-h-screen bg-[linear-gradient(180deg,#fffdfc_0%,#fff7f6_100%)] text-gray-900">
       <main className="relative overflow-hidden">
@@ -130,14 +124,13 @@ export default function ProjectsPage() {
 
         <section id="home" className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 lg:px-8 lg:pt-10">
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <button
-              type="button"
-              onClick={() => navigateWithTransition('/#projects')}
+            <TransitionLink
+              href="/#projects"
               className="inline-flex items-center gap-2 self-start rounded-full border border-[#E6DAD7] bg-white/90 px-4 py-2 font-sans text-sm font-semibold text-gray-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-burgundy hover:text-burgundy"
             >
               <ArrowIcon />
               Back To Home
-            </button>
+            </TransitionLink>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-end">
@@ -147,8 +140,8 @@ export default function ProjectsPage() {
                 Selected work, simplified and easier to scan.
               </h1>
               <p className="mt-5 max-w-2xl font-sans text-[0.98rem] leading-7 text-gray-600 sm:text-[1.1rem]">
-                A focused collection of projects with direct access to demo, source, and a detailed
-                breakdown in a modal.
+                A focused collection of projects with direct access to demo, source, and a full
+                case study for each build.
               </p>
             </div>
           </div>
@@ -157,15 +150,13 @@ export default function ProjectsPage() {
         <section id="projects" className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-3">
             {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} onDetail={setSelectedProject} />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         </section>
       </main>
 
       <Footer />
-
-      <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   )
 }

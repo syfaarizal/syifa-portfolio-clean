@@ -74,7 +74,7 @@ export default function Js4SolutionPage() {
           </li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function checkEvenOdd(number) {
   if (number % 2 === 0) {
     return "Even";
@@ -105,7 +105,7 @@ console.log(checkEvenOdd(10));`}
           <li>Return grade (A–E)</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function getGrade(score) {
   if (score >= 90) return "A";
   if (score >= 80) return "B";
@@ -138,7 +138,7 @@ console.log(getGrade(60));`}
           <li>Return success or error message</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function login(username, password) {
   const correctUsername = "admin";
   const correctPassword = "12345";
@@ -169,7 +169,7 @@ console.log(login("user", "123"));`}
           More detailed feedback:
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function login(username, password) {
   if (username !== "admin") {
     return "Username not found";

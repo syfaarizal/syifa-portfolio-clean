@@ -47,7 +47,7 @@ export default function Day4Page() {
           is found.
         </p>
 
-        <CodeBlock lang="Example Output" langIcon="fab fa-js">
+        <CodeBlock lang="Example Output" langIcon="js">
 {`I'm thinking of a number between 1 and 10.
 Take a guess!
 Your guess: 4
@@ -64,7 +64,7 @@ Congratulations! You guessed the number correctly in 3 attempts.`}
 
         <p>My first attempt contained a tiny syntax mistake:</p>
 
-        <CodeBlock lang="Initial Mistake" langIcon="fab fa-js">
+        <CodeBlock lang="Initial Mistake" langIcon="js">
 {`const randomNumber:
 Math.floor(Math.random() * 10) + 1:`}
         </CodeBlock>
@@ -85,7 +85,7 @@ Math.floor(Math.random() * 10) + 1:`}
           <code> while</code>, <code>prompt()</code>, and conditional statements.
         </p>
 
-        <CodeBlock lang="Working Version" langIcon="fab fa-js">
+        <CodeBlock lang="Working Version" langIcon="js">
 {`let randomNumber = Math.floor(Math.random() * 10) + 1;
 let attempt = 0;
 let repeat = true;
@@ -124,7 +124,7 @@ while(repeat) {
           <code> isNaN()</code>.
         </p>
 
-        <CodeBlock lang="Validation Check" langIcon="fab fa-js">
+        <CodeBlock lang="Validation Check" langIcon="js">
 {`if (isNaN(guess)) {
   console.log("Eh? Please enter a number 😄");
 }`}
@@ -144,7 +144,7 @@ while(repeat) {
           were needed to guess the number.
         </p>
 
-        <CodeBlock lang="Scoring System" langIcon="fab fa-js">
+        <CodeBlock lang="Scoring System" langIcon="js">
 {`if(attempt <= 3) {
   console.log("🔥 Pro move! You guessed it super fast.");
 } else if (attempt <= 6) {
@@ -163,7 +163,7 @@ while(repeat) {
           1–10 to 1–50.
         </p>
 
-        <CodeBlock lang="Hard Mode" langIcon="fab fa-js">
+        <CodeBlock lang="Hard Mode" langIcon="js">
 {`let hardMode = confirm("Want to play in hard mode? (Numbers 1–50)");
 let rangeText = hardMode ? "1 and 50" : "1 and 10";
 let randomNumber = Math.floor(Math.random() * (hardMode ? 50 : 10)) + 1;`}
@@ -173,7 +173,7 @@ let randomNumber = Math.floor(Math.random() * (hardMode ? 50 : 10)) + 1;`}
           The prompt message also becomes dynamic depending on the selected difficulty.
         </p>
 
-        <CodeBlock lang="Dynamic Prompt" langIcon="fab fa-js">
+        <CodeBlock lang="Dynamic Prompt" langIcon="js">
 {`const userInput = prompt(
   \`I'm thinking of a number between \${rangeText}. Take a guess!\`
 );`}
@@ -188,7 +188,7 @@ let randomNumber = Math.floor(Math.random() * (hardMode ? 50 : 10)) + 1;`}
           into one complete experience.
         </p>
 
-        <CodeBlock lang="Complete Solution" langIcon="fab fa-js">
+        <CodeBlock lang="Complete Solution" langIcon="js">
 {`let hardMode = confirm("Want to play in hard mode? (Numbers 1–50)");
 let rangeText = hardMode ? "1 and 50" : "1 and 10";
 let randomNumber = Math.floor(Math.random() * (hardMode ? 50 : 10)) + 1;

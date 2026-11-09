@@ -85,7 +85,7 @@ export default function Html2Page() {
 
         <h3 className="mt-5 mb-3 font-bold text-[1.5rem]">Example:</h3>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<iframe
   src="https://www.youtube.com/embed/dQw4w9WgXcQ"
   width="560"
@@ -129,7 +129,7 @@ export default function Html2Page() {
 
         <h3 className="mt-5 mb-3 font-bold text-[1.5rem]">Example:</h3>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<div class="card">
   <h2>Article Title</h2>
   <p>Article content goes here...</p>
@@ -160,7 +160,7 @@ export default function Html2Page() {
 
         <h3 className="mt-5 mb-3 font-bold text-[1.5rem]">Example:</h3>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<p>My name is <span class="highlight">Syifa Arizal</span> and I love coding!</p>`}
         </CodeBlock>
       </section>
@@ -303,7 +303,7 @@ export default function Html2Page() {
           Semantic & Non-Semantic Combination Example
         </h2>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<header>
   <div class="logo">Website Logo</div>
   <nav>
@@ -336,7 +336,7 @@ export default function Html2Page() {
           Ideal HTML5 Structure
         </h2>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<!DOCTYPE html>
 <html lang="en">
   <head>

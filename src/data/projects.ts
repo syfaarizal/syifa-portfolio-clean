@@ -13,6 +13,7 @@ export type ProjectDetail = {
 
 export type Project = {
   id: number
+  slug: string
   title: string
   desc: string
   tags: string[]
@@ -27,6 +28,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 1,
+    slug: 'kihs',
     title: 'KIHS — Hospitality School Marketing & Admissions Platform',
     desc: 'A full marketing website and lead-generation platform for a hospitality education institution, featuring an animated single-page homepage, multi-step student registration with document upload, and automated email notifications.',
     tags: [
@@ -36,7 +38,7 @@ export const projects: Project[] = [
       'Framer Motion'
     ],
     category: 'Web Development / Education',
-    img: '/assets/projects/kihs-preview.png',
+    img: '/assets/projects/kihs-preview.webp',
     year: '2026',
     demoUrl: 'https://kihsglobal.com/',
     sourceUrl: '',
@@ -94,6 +96,7 @@ export const projects: Project[] = [
   },
   {
     id: 2,
+    slug: 'shopi',
     title: 'Shopi — Modern Full-Stack E-Commerce Platform',
     desc: 'A modern e-commerce platform featuring authentication, shopping cart, wishlist, admin dashboard, product management, payments, and order tracking.',
     tags: [
@@ -103,7 +106,7 @@ export const projects: Project[] = [
       'MongoDB'
     ],
     category: 'Web Development / E-Commerce',
-    img: '/assets/projects/shopi-preview.png',
+    img: '/assets/projects/shopi-preview.webp',
     year: '2026',
     demoUrl: 'https://shopi-lime.vercel.app/',
     sourceUrl: 'https://github.com/syfaarizal/shopi',
@@ -164,11 +167,12 @@ export const projects: Project[] = [
   },
   {
     id: 3,
+    slug: 'kichi',
     title: 'Kichi — AI-Powered Discord Companion',
     desc: 'An AI companion for Discord with memory, reminders, voice support, and conversational intelligence.',
     tags: ['Node.js', 'Discord.js', 'OpenRouter API', 'Piper TTS'],
     category: 'AI / Productivity',
-    img: '/assets/projects/kichi-preview.png',
+    img: '/assets/projects/kichi-preview.webp',
     year: '2026',
     demoUrl: 'https://www.kichi.web.id/',
     sourceUrl: 'https://github.com/syfaarizal/pirate-discord-bot',
@@ -214,11 +218,12 @@ export const projects: Project[] = [
   },
   {
     id: 4,
+    slug: 'rasakita',
     title: 'RasaKita — Modern Food & Beverage Ecommerce',
     desc: 'A modern ecommerce website for food & beverage businesses with responsive design, product catalog, and conversion-focused user experience.',
     tags: ['Next.js 15', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion'],
     category: 'Web Development / Ecommerce',
-    img: '/assets/projects/rasakita-preview.png',
+    img: '/assets/projects/rasakita-preview.webp',
     year: '2026',
     demoUrl: 'https://rasa-kita-ten.vercel.app/',
     sourceUrl: 'https://github.com/syfaarizal/client-rasa-kita-web',
@@ -274,11 +279,12 @@ export const projects: Project[] = [
   },
   {
     id: 5,
+    slug: 'klinik-sehat',
     title: 'Klinik Sehat — Modern Healthcare Clinic Website',
     desc: 'A modern healthcare clinic website with responsive design, doctor directory, medical services, health articles, and a seamless appointment experience.',
     tags: ['Next.js 15', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion'],
     category: 'Web Development / Healthcare',
-    img: '/assets/projects/klinik-sehat-preview.png',
+    img: '/assets/projects/klinik-sehat-preview.webp',
     year: '2026',
     demoUrl: 'https://kliniksehat.vercel.app/',
     sourceUrl: 'https://github.com/syfaarizal/client-klinik-sehat-web',
@@ -333,6 +339,7 @@ export const projects: Project[] = [
   },
   {
     id: 6,
+    slug: 'kopinusa',
     title: 'Kopinusa Coffee & Eatery — Modern Restaurant Website',
     desc: 'A modern restaurant and coffee shop website featuring menu showcase, online reservations, promotions, blog articles, and a responsive customer experience.',
     tags: [
@@ -342,7 +349,7 @@ export const projects: Project[] = [
       'Framer Motion'
     ],
     category: 'Web Development / Restaurant',
-    img: '/assets/projects/kopinusa-preview.png',
+    img: '/assets/projects/kopinusa-preview.webp',
     year: '2026',
     demoUrl: 'https://kopinusa.vercel.app/',
     sourceUrl: 'https://github.com/syfaarizal/kopinusa',
@@ -398,6 +405,7 @@ export const projects: Project[] = [
   },
   {
     id: 7,
+    slug: 'luxora',
     title: 'Luxora Hotel — Premium Hotel Landing Page',
     desc: 'A premium hotel landing page template featuring online booking, room showcase, facilities, gallery, and a luxury guest experience with scalable architecture.',
     tags: [
@@ -407,7 +415,7 @@ export const projects: Project[] = [
       'Framer Motion'
     ],
     category: 'Web Development / Hotel',
-    img: '/assets/projects/luxora-preview.png',
+    img: '/assets/projects/luxora-preview.webp',
     year: '2026',
     demoUrl: 'https://hotelluxora.vercel.app/',
     sourceUrl: 'https://github.com/syfaarizal/client-luxora-hotel-web',
@@ -465,6 +473,7 @@ export const projects: Project[] = [
 },
   {
     id: 8,
+    slug: 'casio-classic',
     title: 'Casio Classic Collection — Premium Product Landing Page',
     desc: 'A premium product landing page recreating Casio’s "Timeless Elegance" campaign with smooth animations, responsive layouts, and SEO optimization.',
     tags: [
@@ -474,7 +483,7 @@ export const projects: Project[] = [
       'Framer Motion'
     ],
     category: 'Web Development / Landing Page',
-    img: '/assets/projects/casio-preview.png',
+    img: '/assets/projects/casio-preview.webp',
     year: '2026',
     demoUrl: 'https://casio-landing.vercel.app/',
     sourceUrl: 'https://github.com/syfaarizal/casio-landing',
@@ -530,6 +539,7 @@ export const projects: Project[] = [
   },
   {
     id: 9,
+    slug: 'focusforge',
     title: 'FocusForge — Personal Focus Timer App for Android',
     desc: 'A native Android focus app built with React and Capacitor: pick a task, set a duration, and lock into the session with a Focus Lock that blocks distractions.',
     tags: [
@@ -539,7 +549,7 @@ export const projects: Project[] = [
       'JavaScript'
     ],
     category: 'Mobile App / Productivity',
-    img: '/assets/projects/focusforge-preview.png',
+    img: '/assets/projects/focusforge-preview.webp',
     year: '2026',
     demoUrl: 'https://focusforge-libr.vercel.app/',
     sourceUrl: 'https://github.com/syfaarizal/focusforge-libr',
@@ -589,6 +599,7 @@ export const projects: Project[] = [
   },
   {
     id: 10,
+    slug: 'mall-permata-dian-anyar',
     title: 'Mall Permata Dian Anyar — Resident Catalog PWA',
     desc: 'A resident-oriented catalog PWA for a housing complex, where UMKM sellers publish their products and orders are handed off through structured WhatsApp messages instead of a custom order database.',
     tags: [
@@ -599,7 +610,7 @@ export const projects: Project[] = [
       'PWA'
     ],
     category: 'Web Development / E-Commerce',
-    img: '/assets/projects/mpda-preview.png',
+    img: '/assets/projects/mpda-preview.webp',
     year: '2026',
     demoUrl: 'https://mall-pda.vercel.app/',
     sourceUrl: 'https://github.com/syfaarizal/mall-permata-dian-anyar',
@@ -654,6 +665,7 @@ export const projects: Project[] = [
   },
   {
     id: 11,
+    slug: 'biocard',
     title: 'BioCard — One Link, Your Whole Identity',
     desc: 'A customizable bio-link platform where a profile is more than a list of links — avatar, banner, theme, gallery, now-playing, and birthday, rendered as a single portrait card with a pixel-accurate live preview.',
     tags: [
@@ -664,7 +676,7 @@ export const projects: Project[] = [
       'Prisma'
     ],
     category: 'Web Development / SaaS',
-    img: '/assets/projects/biocard-preview.png',
+    img: '/assets/projects/biocard-preview.webp',
     year: '2026',
     demoUrl: 'https://biocard-pro.vercel.app/',
     sourceUrl: 'https://github.com/syfaarizal/bio-card',

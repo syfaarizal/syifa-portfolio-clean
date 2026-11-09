@@ -71,7 +71,7 @@ export default function Js5SolutionPage() {
           <li>Double click → delete item</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const input = document.querySelector("#todoInput");
 const btn   = document.querySelector("#addBtn");
 const list  = document.querySelector("#todoList");
@@ -112,7 +112,7 @@ btn.addEventListener("click", () => {
           <li>Set min &amp; max limit</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let count = 0;
 const max = 10;
 const min = 0;
@@ -153,7 +153,7 @@ decBtn.addEventListener("click", () => {
           <li>Refresh page → keep the vibe</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const toggle = document.querySelector("#toggleTheme");
 
 // load saved theme

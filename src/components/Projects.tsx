@@ -1,6 +1,6 @@
 import ScrollReveal from './ScrollReveal'
 import { projects } from '../data/projects'
-import { navigateWithTransition } from '../lib/navigation'
+import { TransitionLink } from '../lib/transition-link'
 
 const ArrowIcon = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -23,9 +23,8 @@ export default function Projects() {
               A selection of products, tools, and systems I&apos;ve built.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => navigateWithTransition('/projects')}
+          <TransitionLink
+            href="/projects"
             className="group flex items-center gap-2 self-start font-sans font-medium text-burgundy transition-all duration-200 hover:gap-2.5 lg:pb-2"
           >
             <span className="flex items-center gap-2">
@@ -44,12 +43,12 @@ export default function Projects() {
             <span className="transition-transform duration-200 group-hover:translate-x-0.5">
               <ArrowIcon />
             </span>
-          </button>
+          </TransitionLink>
         </div>
       </ScrollReveal>
 
       <ScrollReveal direction="up" className="scroll-reveal-stagger grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {featuredProjects.map(({ id, title, desc, tags, img }) => (
+        {featuredProjects.map(({ id, slug, title, desc, tags, img }) => (
           <article
             key={id}
             className="card-base group flex h-full flex-col overflow-hidden transition-shadow duration-200 hover:shadow-card"
@@ -59,7 +58,14 @@ export default function Projects() {
             </div>
 
             <div className="flex flex-1 flex-col p-4">
-              <h3 className="mb-0.5 font-sans text-[1.05rem] font-semibold text-gray-900 sm:text-[1.25rem]">{title}</h3>
+              <h3 className="mb-0.5 font-sans text-[1.05rem] font-semibold text-gray-900 sm:text-[1.25rem]">
+                <TransitionLink
+                  href={`/projects/${slug}`}
+                  className="transition-colors hover:text-burgundy"
+                >
+                  {title}
+                </TransitionLink>
+              </h3>
               <p className="mb-3 font-sans text-[0.92rem] text-gray-500 sm:text-[0.95rem]">{desc}</p>
               <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
                 {tags.map((tag) => (

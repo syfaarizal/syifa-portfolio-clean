@@ -67,7 +67,7 @@ export default function Js3Page() {
           An array is a list of data.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let fruits = ["Apple", "Banana", "Orange"];`}
         </CodeBlock>
 
@@ -88,7 +88,7 @@ export default function Js3Page() {
           Essential Array Methods
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`// add to the end
 fruits.push("Mango");
 
@@ -116,7 +116,7 @@ fruits.shift();`}
           These two are often confused — but very different.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`// splice() changes the original array
 let numbers = [1, 2, 3, 4];
 numbers.splice(1, 2);
@@ -149,7 +149,7 @@ let newNums = nums.slice(1, 3);
           map() — transform data
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let prices = [10000, 20000, 30000];
 
 let discounted = prices.map(price => price * 0.9);`}
@@ -159,7 +159,7 @@ let discounted = prices.map(price => price * 0.9);`}
           filter() — select data
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let cheap = prices.filter(price => price < 25000);`}
         </CodeBlock>
 
@@ -173,7 +173,7 @@ let discounted = prices.map(price => price * 0.9);`}
           Object — Data with Identity
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let user = {
   name: "Syfa",
   age: 20,
@@ -185,7 +185,7 @@ let discounted = prices.map(price => price * 0.9);`}
           Accessing object data:
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`console.log(user.name);
 console.log(user["age"]);`}
         </CodeBlock>
@@ -200,7 +200,7 @@ console.log(user["age"]);`}
           Objects inside objects. Very common in API responses.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let student = {
   name: "Syfa",
   major: "Informatics",
@@ -219,7 +219,7 @@ console.log(student.scores.js);`}
           Practice 1 — Product List
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let products = [
   { name: "Keyboard", price: 150000 },
   { name: "Mouse", price: 80000 },
@@ -236,7 +236,7 @@ console.log(cheapProducts);`}
           Practice 2 — Student Data
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let students = [
   { name: "Adit", score: 85 },
   { name: "Bela", score: 92 },
@@ -252,7 +252,7 @@ let names = students.map(s => s.name);`}
           Practice 3 — Array + Object Combo
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let users = [
   { name: "Syfa", role: "admin", active: true },
   { name: "Rizal", role: "user", active: false }

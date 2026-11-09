@@ -1,8 +1,10 @@
 # Portfolio Syifa Fauziyah Arizal
 
-Personal portfolio website — a single-page site with dedicated Projects and Blog sections, code-split per route, built with **React 18 + TypeScript + Tailwind CSS** and deployed on **Vercel**.
+Personal portfolio website — a statically prerendered site with dedicated Projects and Blog sections, built with **React 18 + TypeScript + Tailwind CSS** and deployed on **Vercel**.
 
 Live site: [syifaarizal.my.id](https://www.syifaarizal.my.id/)
+
+Every route is prerendered to static HTML at build time, so search engines read the full page content without executing JavaScript.
 
 ## 🚀 Quick Start
 
@@ -16,14 +18,17 @@ npm run dev
 # Type-check
 npx tsc --noEmit
 
-# Lint
-npm run lint
-
-# Build for production
+# Build for production (client bundle → SSR bundle → prerender)
 npm run build
 
 # Preview production build
 npm run preview
+
+# Re-generate the optimized images in public/assets/
+npm run optimize:images
+
+# Verify hydration + crawlability of the built output
+npm run verify:hydration
 ```
 
 ## 🗂️ Project Structure
@@ -32,22 +37,31 @@ npm run preview
 portfolio-syifa/
 ├── api/
 │   └── contact.js         — Vercel serverless endpoint for the contact form (Resend)
+├── assets-src/            — Original PNGs (not deployed; run npm run optimize:images)
 ├── public/
 │   ├── assets/
-│   │   ├── blog/          — Blog article images
+│   │   ├── blog/          — Blog article images (WebP)
 │   │   ├── cv/            — Downloadable CV (PDF)
-│   │   ├── projects/      — Project preview images
-│   │   ├── gambar-syifa-nobg.png
-│   │   ├── syifa-card.png — Profile card (Hero)
-│   │   └── syifa-hero.png
+│   │   ├── projects/      — Project preview images (WebP)
+│   │   ├── gambar-syifa-nobg.webp
+│   │   ├── syifa-card.webp — Profile card (Hero)
+│   │   └── og-image.png   — Generated social share card (1200×630)
 │   ├── favicon.svg
-│   ├── logo-libr.png
 │   ├── robots.txt
-│   └── sitemap.xml
+│   └── logo-libr.png
+├── scripts/
+│   ├── entry-server.tsx   — SSR entry; renders a route to an HTML string
+│   ├── prerender.mjs      — Writes every route to dist/<route>/index.html + sitemap.xml
+│   ├── optimize-images.mjs — Converts assets-src PNGs to WebP, builds the OG image
+│   ├── verify-hydration.mjs — Loads every route in Chromium, reports hydration errors
+│   └── audit-links.mjs    — Checks internal links resolve to prerendered pages
 ├── src/
-│   ├── App.tsx             — Root component; routing, lazy loading, loading screen
-│   ├── main.tsx            — Entry point
+│   ├── App.tsx             — Root component; route matching, loading screen
+│   ├── main.tsx            — Entry point (hydrates the prerendered markup)
 │   ├── index.css           — Tailwind base + global styles
+│   ├── routes.ts           — Route table + page metadata (single source of truth)
+│   ├── seo.ts              — Site constants + JSON-LD schemas
+│   ├── seo-tags.ts         — Builds the <head> tags for a route
 │   ├── components/
 │   │   ├── Navbar.tsx      — Sticky navigation bar
 │   │   ├── Hero.tsx        — Hero section with profile photo
@@ -61,9 +75,10 @@ portfolio-syifa/
 │   │   ├── LoadingScreen.tsx — Animated loading screen with exit transition
 │   │   └── ScrollReveal.tsx  — Scroll-triggered reveal wrapper
 │   ├── pages/
+│   │   ├── HomePage.tsx
 │   │   ├── projects/
 │   │   │   ├── ProjectsPage.tsx      — All projects, filterable by category & stack
-│   │   │   └── ProjectDetailModal.tsx — Full project case-study modal
+│   │   │   └── ProjectPage.tsx       — Full project case-study page
 │   │   └── blog/
 │   │       ├── BlogPage.tsx          — Blog index
 │   │       ├── ArticlesLayout.tsx    — Shared article shell
@@ -77,22 +92,37 @@ portfolio-syifa/
 │   ├── hooks/
 │   │   └── useParallax.ts  — Parallax scroll hook
 │   └── lib/
-│       └── navigation.ts   — Client-side routing + scroll helpers
+│       ├── navigation.ts   — Client-side routing + scroll helpers
+│       └── transition-link.tsx — Anchor that upgrades to a client-side transition
 ├── index.html
 ├── package.json
 ├── tailwind.config.js
 ├── postcss.config.js
 ├── tsconfig.json
-├── vite.config.ts
+├── vite.config.ts         — Client build
+├── vite.ssr.config.ts     — SSR build
 └── vercel.json            — SPA rewrites, cache headers, security headers
 ```
 
-## 🧭 Routing & Code Splitting
+## 🔍 SEO & Static Rendering
 
-There is no router library — routes are matched manually in `App.tsx` against `window.location.pathname`, with a `popstate` listener driving re-renders. Every secondary page is loaded with `React.lazy` and wrapped in `Suspense`, so the initial bundle only carries the home page:
+`npm run build` runs three steps:
 
-- `/` — home (hero, about, skills, featured projects, blog, contact)
+1. **Client build** (`vite build`) — bundles the app into `dist/`, with a single global stylesheet so every prerendered page carries its CSS inline.
+2. **SSR build** (`vite build --config vite.ssr.config.ts`) — bundles `scripts/entry-server.tsx` into `dist-ssr/`.
+3. **Prerender** (`node scripts/prerender.mjs`) — renders every route to an HTML string and writes it to `dist/<route>/index.html`, injecting per-route `<title>`, meta description, canonical URL, Open Graph / Twitter tags, and JSON-LD. It also regenerates `dist/sitemap.xml` from the same route table, so the sitemap can never drift from the built pages.
+
+`src/routes.ts` is the single source of truth for routes, page components, and metadata — adding a page there is enough for it to appear in the build, the sitemap, and the internal link graph.
+
+The client entry hydrates the prerendered markup (`hydrateRoot`) rather than re-rendering it, so the HTML Google reads is the HTML users see. In-site links are real anchors with `href`, not click handlers — crawlers only follow links.
+
+## 🧭 Routing
+
+Routes are matched manually in `src/routes.ts` against `window.location.pathname`, with a `popstate` listener driving re-renders:
+
+- `/` — home (hero, about, skills, featured projects, contact)
 - `/projects` — full project grid with category/stack filters
+- `/projects/<slug>` — project case study (one per entry in `src/data/projects.ts`)
 - `/blog` — blog index
 - `/blog/days-challenge/day1…6` — challenge articles
 - `/blog/html-modul/html1…2` — HTML module articles
@@ -100,7 +130,7 @@ There is no router library — routes are matched manually in `App.tsx` against 
 - `/blog/js-modul/js1…7` — JavaScript module articles
 - `/blog/js-modul/js2-solutions` … `js6-solutions` — solution write-ups for the JS module
 
-`vercel.json` rewrites all non-`/api` paths to `index.html` so deep links work on refresh.
+`vercel.json` rewrites all non-`/api` paths to `index.html` so deep links work on refresh; static files are served directly.
 
 ## 🎨 Design Tokens
 
@@ -119,11 +149,13 @@ Fonts are loaded from Google Fonts with `font-display: swap` to avoid FOIT, and 
 
 ## 🖼️ Replacing the Profile Photo
 
-Replace `public/assets/syifa-card.png` (and `public/assets/syifa-hero.png`) with your new photo. The Hero section references the image via its public path.
+Put the original PNG in `assets-src/` and run `npm run optimize:images` — it converts every PNG in `assets-src/` to WebP under `public/assets/` and regenerates the OG image. The Hero section references the image via its public path.
 
 ## 📝 Adding a Project
 
-Add an entry to `src/data/projects.ts`. Each project needs a `detail` block with `overview`, `challenge`, `solution`, `techStack`, `keyFeatures`, `designProcess`, `lessonsLearned`, `problem`, `process`, and `outcome`. Place the preview image in `public/assets/projects/` and reference it as `/assets/projects/<file>.png`.
+Add an entry to `src/data/projects.ts`. Each project needs a `detail` block with `overview`, `challenge`, `solution`, `techStack`, `keyFeatures`, `designProcess`, `lessonsLearned`, `problem`, `process`, and `outcome`. Place the preview image in `assets-src/projects/` and reference it as `/assets/projects/<file>.webp`.
+
+The route is derived automatically from the project's `slug`, so no extra registration is needed — it appears in the build, the sitemap, and the internal link graph automatically.
 
 `projectCategories` and `projectStacks` are derived from the project list automatically, so filters on the Projects page update themselves.
 
@@ -131,7 +163,7 @@ The three most recent projects (ids 9–11) are shown in the home page's Feature
 
 ## 📰 Adding a Blog Article
 
-Add the article metadata to `src/data/blog.ts`, create its page under `src/pages/blog/<module>/`, and register the route in the corresponding array in `src/App.tsx`.
+Add the article metadata to `src/data/blog.ts` and create its page under `src/pages/blog/<module>/`. The route comes from the post's `path`; the source file is derived from that path (`/blog/days-challenge/day1` → `days-challenge/day1Page.tsx`), with an override table in `src/routes.ts` for pages whose filename does not follow the pattern.
 
 ## 📮 Contact Form Email
 
@@ -150,12 +182,14 @@ If you deploy to Vercel, you can install Resend from the Vercel Marketplace and 
 
 ## 🌐 Deployment
 
-The project is deployed on **Vercel**. `vercel.json` handles the SPA rewrite, long-lived immutable caching for `/assets`, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`, `Referrer-Policy`).
+The project is deployed on **Vercel**. `vercel.json` handles the SPA rewrite, long-lived immutable caching for `/assets`, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
 
 It also runs on other static hosts:
 
 - **Netlify**: drag the `dist/` folder
 - **GitHub Pages**: use `gh-pages` package
+
+After deploying, submit the sitemap in Google Search Console and re-verify the canonical domain matches `SITE_URL` in `src/seo.ts`.
 
 ---
 

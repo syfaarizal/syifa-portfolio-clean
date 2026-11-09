@@ -1,7 +1,7 @@
 import { navigateTo, navigateWithTransition } from '../lib/navigation'
 
 const LogoIcon = () => (
-  <img src="/assets/logo-libr.png" alt="LIBR Logo" className="h-9 w-9 object-contain" />
+  <img src="/assets/logo-libr.webp" alt="LIBR Logo" className="h-9 w-9 object-contain" />
 )
 
 const GithubIcon = () => (

@@ -77,7 +77,7 @@ export default function Js2SolutionPage() {
           </li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let number = 15;
 
 if (number % 3 === 0 && number % 5 === 0) {
@@ -111,7 +111,7 @@ if (number % 3 === 0 && number % 5 === 0) {
           <li>Odd numbers → "Odd"</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`for (let i = 1; i <= 10; i++) {
   if (i % 2 === 0) {
     console.log(i + " Even");
@@ -140,7 +140,7 @@ if (number % 3 === 0 && number % 5 === 0) {
           <li>Error message if invalid</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let inputUsername = "admin";
 let inputPassword = "12345";
 
@@ -167,7 +167,7 @@ if (inputUsername === correctUsername && inputPassword === correctPassword) {
 
         <p>Cleaner feedback for users:</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`if (inputUsername !== correctUsername) {
   console.log("Username not found");
 } else if (inputPassword !== correctPassword) {

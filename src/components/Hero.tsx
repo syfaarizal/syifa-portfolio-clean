@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { navigateWithTransition } from '../lib/navigation'
+import { TransitionLink } from '../lib/transition-link'
 import useParallax from '../hooks/useParallax'
 import CvModal from './CvModal'
 
@@ -83,7 +83,7 @@ const socialLinks = [
 const title = 'Front-End Developer';
 
 // --- Geometri kartu ID
-const CARD_W = 900 // lebar gambar syifa-card.png saat tampil di desktop
+const CARD_W = 900 // lebar gambar syifa-card.webp saat tampil di desktop
 const CARD_H = 950 // tinggi gambar (rasio 2:3)
 const STRAP_W = 143 // lebar tali merah
 const STRAP_END_Y = 33 // titik tali "masuk" ke ring besi, diukur dari atas PNG. Geser kalau kurang pas
@@ -130,9 +130,10 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
   const parallaxOffset = useParallax(0.08)
   const stageRef = useRef<HTMLDivElement>(null)
   const [cardScale, setCardScale] = useState(1)
-  const [isDesktop, setIsDesktop] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
-  )
+  // Server has no viewport, so this must start false on both sides — reading
+  // matchMedia during render would hydrate with different markup than the
+  // prerendered HTML. The effect below corrects it before the loader lifts.
+  const [isDesktop, setIsDesktop] = useState(false)
 
   useEffect(() => {
     const media = window.matchMedia('(min-width: 1024px)')
@@ -377,13 +378,12 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <button
-                type="button"
-                onClick={() => navigateWithTransition('/projects')}
+              <TransitionLink
+                href="/projects"
                 className="btn-primary justify-center shadow-sm sm:text-[1.05rem]"
               >
                 View My Work <ArrowRightIcon />
-              </button>
+              </TransitionLink>
               <button
                 type="button"
                 onClick={() => setCvOpen(true)}
@@ -464,7 +464,7 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
                 }}
               >
                 <img
-                  src="/assets/syifa-card.png"
+                  src="/assets/syifa-card.webp"
                   alt="Syifa Arizal ID card, Front-End Developer"
                   className="relative z-10 block h-auto w-full"
                   style={{
@@ -472,7 +472,6 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
                   }}
                   width={1024}
                   height={1536}
-                  fetchPriority="high"
                   decoding="async"
                   draggable={false}
                 />

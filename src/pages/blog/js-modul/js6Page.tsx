@@ -71,7 +71,7 @@ export default function Js6Page() {
 
         <p>Runs line by line. No patience.</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`console.log("A");
 console.log("B");
 console.log("C");`}
@@ -85,7 +85,7 @@ console.log("C");`}
 
         <p>Waits without blocking.</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`console.log("A");
 
 setTimeout(() => {
@@ -105,7 +105,7 @@ console.log("C");`}
 
         <p>A callback is a function called later.</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function loadData(callback) {
   setTimeout(() => {
     callback("Data loaded");
@@ -135,7 +135,7 @@ loadData((result) => {
           <li>rejected</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const getData = new Promise((resolve, reject) => {
   let success = true;
 
@@ -161,7 +161,7 @@ getData
 
         <p>Looks synchronous. Works asynchronously.</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`async function fetchData() {
   try {
     const result = await getData;
@@ -182,7 +182,7 @@ getData
 
         <p>Fetch is how JavaScript talks to the internet.</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`fetch("https://api.example.com/data")
   .then(res => res.json())
   .then(data => console.log(data))
@@ -191,7 +191,7 @@ getData
 
         <p>Cleaner with async/await:</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`async function getData() {
   const res  = await fetch("https://api.example.com/data");
   const data = await res.json();
@@ -205,7 +205,7 @@ getData
           Mini Project — Quote Generator
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`async function getQuote() {
   const res  = await fetch("https://api.quotable.io/random");
   const data = await res.json();
@@ -220,7 +220,7 @@ getData
           Mini Project — Random User
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`async function getUser() {
   const res  = await fetch("https://randomuser.me/api/");
   const data = await res.json();
@@ -236,7 +236,7 @@ getData
           Mini Project — Display User Card
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`async function showUser() {
   const res  = await fetch("https://randomuser.me/api/");
   const data = await res.json();

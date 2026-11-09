@@ -116,7 +116,7 @@ export default function Css3Page() {
           Example
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.box {
   position: relative;
   top: 20px;
@@ -135,7 +135,7 @@ export default function Css3Page() {
           (z-axis). Higher value = more forward.
         </p>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.card {
   position: absolute;
   z-index: 10;
@@ -157,7 +157,7 @@ export default function Css3Page() {
           Important Container Properties
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.container {
   display: flex;
   justify-content: center;
@@ -170,7 +170,7 @@ export default function Css3Page() {
           Important Item Properties
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.item {
   flex-grow: 1;
 }`}
@@ -180,7 +180,7 @@ export default function Css3Page() {
           Simple Flexbox Example
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.flexbox {
   display: flex;
   gap: 20px;
@@ -188,7 +188,7 @@ export default function Css3Page() {
 }`}
         </CodeBlock>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<div class="flexbox">
   <div class="box">1</div>
   <div class="box">2</div>
@@ -241,7 +241,7 @@ export default function Css3Page() {
           Basic Example
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.grid-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -285,7 +285,7 @@ export default function Css3Page() {
           CSS Grid Example
         </h3>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<div class="grid-container">
   <div class="grid-item">A</div>
   <div class="grid-item">B</div>
@@ -293,7 +293,7 @@ export default function Css3Page() {
 </div>`}
         </CodeBlock>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.grid-container {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -322,7 +322,7 @@ export default function Css3Page() {
           Basic Media Query Example
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`@media (max-width: 768px) {
   .container {
     flex-direction: column;

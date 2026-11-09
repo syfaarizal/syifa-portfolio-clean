@@ -79,7 +79,7 @@ export default function Js5Page() {
           <li>JavaScript can access and control every branch</li>
         </ul>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<h1>Hello</h1>`}
         </CodeBlock>
 
@@ -105,7 +105,7 @@ export default function Js5Page() {
           The most-used DOM weapon.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const title  = document.querySelector("h1");
 const card   = document.querySelector(".card");
 const button = document.querySelector("#btn");`}
@@ -119,7 +119,7 @@ const button = document.querySelector("#btn");`}
           Fast, simple, ID only.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const submitButton = document.getElementById("submitBtn");`}
         </CodeBlock>
       </section>
@@ -133,7 +133,7 @@ const button = document.querySelector("#btn");`}
           Change text:
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`title.textContent = "Hello DOM 👋";`}
         </CodeBlock>
 
@@ -141,7 +141,7 @@ const button = document.querySelector("#btn");`}
           Inject HTML:
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`title.innerHTML = "<span>Hi</span>";`}
         </CodeBlock>
       </section>
@@ -155,7 +155,7 @@ const button = document.querySelector("#btn");`}
           Class control:
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`title.classList.add("active");
 title.classList.remove("active");
 title.classList.toggle("active");`}
@@ -165,7 +165,7 @@ title.classList.toggle("active");`}
           Inline style (demo only):
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`title.style.color = "red";
 title.style.fontSize = "32px";`}
         </CodeBlock>
@@ -184,13 +184,13 @@ title.style.fontSize = "32px";`}
           Events are the bridge between users and JavaScript.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`button.addEventListener("click", () => {
   alert("Button clicked!");
 });`}
         </CodeBlock>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`form.addEventListener("submit", (e) => {
   e.preventDefault();
   console.log("Form submitted");
@@ -203,7 +203,7 @@ title.style.fontSize = "32px";`}
           Creating Elements Dynamically
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const li = document.createElement("li");
 li.textContent = "New item";
 
@@ -221,7 +221,7 @@ list.appendChild(li);`}
           Mini Project — Todo App
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const input = document.querySelector("#todoInput");
 const btn = document.querySelector("#addBtn");
 const list = document.querySelector("#todoList");
@@ -244,7 +244,7 @@ btn.addEventListener("click", () => {
           Mini Project — Light / Dark Mode
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`toggle.addEventListener("click", () => {
   document.body.classList.toggle("dark");
 });`}
@@ -260,7 +260,7 @@ btn.addEventListener("click", () => {
           Mini Project — Counter
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let count = 0;
 
 btn.addEventListener("click", () => {

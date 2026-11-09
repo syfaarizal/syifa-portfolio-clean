@@ -6,7 +6,4 @@ Allow: /
 Disallow: /api/
 
 # Sitemap
-Sitemap: https://syifa-arizal.site/sitemap.xml
-
-# Crawl delay (be considerate to the server)
-Crawl-delay: 1
+Sitemap: https://www.syifaarizal.my.id/sitemap.xml

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
-import { navigateWithTransition } from '../../lib/navigation'
+import { TransitionLink } from '../../lib/transition-link'
+import Icon, { type IconName } from '../../components/icons/Icon'
 
 type NavLink = {
   path: string
@@ -31,7 +32,7 @@ type ArticlesLayoutProps = {
 
 type CodeBlockProps = {
   lang: string
-  langIcon: string
+  langIcon: IconName
   children: string
 }
 
@@ -55,7 +56,7 @@ export function CodeBlock({ lang, langIcon, children }: CodeBlockProps) {
       <div className="flex items-center justify-between gap-4 border-b border-[#E6DAD7] bg-white/80 px-5 py-4">
         <div className="flex items-center gap-3 text-sm font-semibold text-gray-700">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E6DAD7] bg-[#fff7f5] text-burgundy">
-            <i className={langIcon} />
+            <Icon name={langIcon} className="h-[18px] w-[18px]" />
           </span>
           <span>{lang}</span>
         </div>
@@ -65,7 +66,7 @@ export function CodeBlock({ lang, langIcon, children }: CodeBlockProps) {
           onClick={handleCopy}
           className="inline-flex items-center text-center rounded-full border border-[#E6DAD7] bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:border-burgundy hover:text-burgundy"
         >
-          <i className="fas fa-copy" />
+          <Icon name="copy" className="mr-1.5 h-3.5 w-3.5" />
           Copy
         </button>
       </div>
@@ -121,20 +122,16 @@ export default function ArticlesLayout({
     <div className="page-shell page-enter min-h-screen bg-[linear-gradient(180deg,#fffdfc_0%,#fff7f6_100%)] text-gray-900">
       <div className="sticky top-0 z-30 border-b border-[#EFE3DF]/80 bg-white/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <a
+          <TransitionLink
             href="/blog"
-            onClick={(event) => {
-              event.preventDefault()
-              navigateWithTransition('/blog')
-            }}
             className="inline-flex items-center gap-2 rounded-full border border-[#E6DAD7] bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm transition-colors hover:border-burgundy hover:text-burgundy"
           >
-            <i className="fas fa-arrow-left" />
+            <Icon name="arrow-left" className="h-3.5 w-3.5" />
             Back to Blog
-          </a>
+          </TransitionLink>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E6DAD7] bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm">
-            <i className="fas fa-clock text-burgundy" />
+            <Icon name="clock" className="h-3.5 w-3.5 text-burgundy" />
             <span>{readingTime}</span>
           </div>
         </div>
@@ -156,11 +153,11 @@ export default function ArticlesLayout({
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-gray-500">
               <div className="inline-flex items-center gap-2">
-                <i className="fas fa-tags text-burgundy" />
+                <Icon name="tags" className="h-3.5 w-3.5 text-burgundy" />
                 <span>{tags}</span>
               </div>
               <div className="inline-flex items-center gap-2">
-                <i className="fas fa-user text-burgundy" />
+                <Icon name="user" className="h-3.5 w-3.5 text-burgundy" />
                 <span>Syifa Fauziyah Arizal</span>
               </div>
             </div>
@@ -190,7 +187,7 @@ export default function ArticlesLayout({
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-burgundy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5f0f17]"
               >
-                <i className="fab fa-github" />
+                <Icon name="github" className="h-4 w-4" />
                 View Source Code
               </a>
             </div>
@@ -199,12 +196,8 @@ export default function ArticlesLayout({
 
         <nav className="mt-8 grid gap-4 lg:grid-cols-2">
           {prev ? (
-            <a
+            <TransitionLink
               href={prev.path}
-              onClick={(event) => {
-                event.preventDefault()
-                navigateWithTransition(prev.path)
-              }}
               className="rounded-[26px] border border-[#E8DDD9] bg-white p-5 shadow-[0_14px_36px_rgba(122,15,22,0.05)] transition-transform hover:-translate-y-0.5"
             >
               <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gray-400">
@@ -213,7 +206,7 @@ export default function ArticlesLayout({
               <div className="mt-2 font-serif text-[1.3rem] font-semibold text-gray-950">
                 {prev.title}
               </div>
-            </a>
+            </TransitionLink>
           ) : (
             <div className="rounded-[26px] border border-dashed border-[#E8DDD9] bg-white/70 p-5 text-gray-400">
               <div className="text-sm font-semibold uppercase tracking-[0.18em]">Previous</div>
@@ -222,12 +215,8 @@ export default function ArticlesLayout({
           )}
 
           {next ? (
-            <a
+            <TransitionLink
               href={next.path}
-              onClick={(event) => {
-                event.preventDefault()
-                navigateWithTransition(next.path)
-              }}
               className="rounded-[26px] border border-[#E8DDD9] bg-white p-5 shadow-[0_14px_36px_rgba(122,15,22,0.05)] transition-transform hover:-translate-y-0.5"
             >
               <div className="text-sm font-semibold uppercase tracking-[0.18em] text-gray-400">
@@ -236,7 +225,7 @@ export default function ArticlesLayout({
               <div className="mt-2 font-serif text-[1.3rem] font-semibold text-gray-950">
                 {next.title}
               </div>
-            </a>
+            </TransitionLink>
           ) : (
             <div className="rounded-[26px] border border-dashed border-[#E8DDD9] bg-white/70 p-5 text-gray-400">
               <div className="text-sm font-semibold uppercase tracking-[0.18em]">Next</div>
@@ -258,13 +247,9 @@ export default function ArticlesLayout({
 
             <div className="mt-6 grid gap-4 lg:grid-cols-2">
               {related.map((post) => (
-                <a
+                <TransitionLink
                   key={post.path}
                   href={post.path}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    navigateWithTransition(post.path)
-                  }}
                   className="group rounded-[24px] border border-[#E8DDD9] bg-[#fffdfc] p-5 transition-all hover:-translate-y-1 hover:shadow-[0_16px_42px_rgba(122,15,22,0.08)]"
                 >
                   <div className="flex items-center justify-between gap-4">
@@ -289,7 +274,7 @@ export default function ArticlesLayout({
                       </span>
                     ))}
                   </div>
-                </a>
+                </TransitionLink>
               ))}
             </div>
           </section>

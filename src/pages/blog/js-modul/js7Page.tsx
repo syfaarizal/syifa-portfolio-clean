@@ -96,7 +96,7 @@ export default function Js7Page() {
           <li>Simple state management</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let time = 0;
 let interval;
 
@@ -144,7 +144,7 @@ function reset() {
           <li>DOM rendering</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`async function getWeather(city) {
   const res = await fetch(
     \`https://api.openweathermap.org/data/2.5/weather?q=\${city}&appid=API_KEY&units=metric\`
@@ -183,7 +183,7 @@ function reset() {
           <li>Event handling</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function generatePassword(length) {
   const chars =
     "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$";
@@ -224,7 +224,7 @@ function reset() {
           <li>Dynamic rendering</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function saveNote(note) {
   let notes =
     JSON.parse(localStorage.getItem("notes")) || [];
@@ -265,7 +265,7 @@ function reset() {
           <li>Conditional rendering</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const questions = [
   {
     question: "What is DOM?",

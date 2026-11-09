@@ -5,7 +5,8 @@ export default defineConfig({
   plugins: [react()],
   build: {
     target: 'es2020',
-    cssCodeSplit: true,
+    // One global stylesheet so every prerendered page carries its CSS in <head>.
+    cssCodeSplit: false,
     sourcemap: false,
     minify: 'esbuild',
     rollupOptions: {
@@ -44,7 +45,7 @@ export default defineConfig({
           // Chunk for projects page
           'pages-projects': [
             './src/pages/projects/ProjectsPage',
-            './src/pages/projects/ProjectDetailModal',
+            './src/pages/projects/ProjectPage',
           ],
         },
         // Inline small assets as base64 to reduce HTTP requests

@@ -1,6 +1,10 @@
 node_modules
 dist
+dist-ssr
 build
+# Original PNGs; regenerate public/assets/*.webp with `npm run optimize:images`.
+# Restore from git history with: git show HEAD:public/assets/syifa-card.png > assets-src/syifa-card.png
+assets-src
 .env
 .DS_Store
 *.log

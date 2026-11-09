@@ -47,7 +47,7 @@ export default function Day1Page() {
         </p>
         <p>At first, I used it in a simple way like this:</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
           {`const currentDate = new Date();
 console.log(\`Hari ini tanggal \${currentDate}\`);`}
         </CodeBlock>
@@ -63,7 +63,7 @@ console.log(\`Hari ini tanggal \${currentDate}\`);`}
           it. Here's an example:
         </p>
 
-        <CodeBlock lang="Improved Date Formatting" langIcon="fab fa-js">
+        <CodeBlock lang="Improved Date Formatting" langIcon="js">
           {`const now = new Date();
 const day = now.getDate();
 const month = now.getMonth() + 1;
@@ -84,7 +84,7 @@ console.log(\`Today is \${day}/\${month}/\${year}, at \${hours}:\${minutes < 10 
         <HighlightBox>
           <p>I was confused when I first saw this line:</p>
 
-          <CodeBlock lang="Ternary Operator" langIcon="fas fa-question-circle">
+          <CodeBlock lang="Ternary Operator" langIcon="question">
             {`minutes < 10 ? '0' + minutes : minutes`}
           </CodeBlock>
 

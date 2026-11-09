@@ -85,7 +85,7 @@ export default function Css2Page() {
           Example
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`p {
   font-family: 'Poppins', sans-serif;
   font-size: 18px;
@@ -117,7 +117,7 @@ export default function Css2Page() {
           Box Model consists of
         </h3>
 
-        <CodeBlock lang="Box Model" langIcon="fas fa-cube">
+        <CodeBlock lang="Box Model" langIcon="cube">
 {`Margin: outer space
 Border: edge line
 Padding: inner space
@@ -139,7 +139,7 @@ Content: actual content`}
           Styling Example
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.box {
   width: 300px;
   height: 200px;
@@ -178,7 +178,7 @@ Content: actual content`}
           <li><code>vw</code>/<code>vh</code> → relative to screen size</li>
         </ul>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.card {
   width: 80%;
   height: auto;
@@ -212,7 +212,7 @@ Content: actual content`}
           </tbody>
         </table>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`body {
   background-color: #f0f0f0;
   background-image: url('bg.png');
@@ -232,7 +232,7 @@ Content: actual content`}
           Border properties
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.box {
   border: 3px dashed #ff69b4;
   border-radius: 12px;
@@ -258,7 +258,7 @@ Content: actual content`}
           Glow effects, depth, and elevation can all be created using box-shadow.
         </p>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`.card {
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
 }`}
@@ -266,7 +266,7 @@ Content: actual content`}
 
         <p>General format:</p>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`box-shadow: x-offset y-offset blur color;`}
         </CodeBlock>
       </section>
@@ -310,7 +310,7 @@ Content: actual content`}
           Example
         </h3>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`span {
   display: inline-block;
   width: 100px;

@@ -83,7 +83,7 @@ export default function Css1Page() {
         <p>Add style directly in the HTML tag.</p>
         <p>Only for testing, not for serious projects.</p>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<p style="color: blue; font-size: 20px;">Hello CSS!</p>`}
         </CodeBlock>
 
@@ -96,7 +96,7 @@ export default function Css1Page() {
           <code>&lt;head&gt;</code> section.
         </p>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<head>
   <style>
     p {
@@ -114,12 +114,12 @@ export default function Css1Page() {
           CSS in a separate file, then linked to the HTML.
         </p>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<!-- HTML -->
 <link rel="stylesheet" href="style.css">`}
         </CodeBlock>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`/* style.css */
 p {
   color: purple;
@@ -183,7 +183,7 @@ p {
 
         <p>CSS follows this pattern:</p>
 
-        <CodeBlock lang="CSS Syntax" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS Syntax" langIcon="css3">
 {`selector {
   property: value;
 }`}
@@ -191,7 +191,7 @@ p {
 
         <p>Real example:</p>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`h1 {
   color: red;
   font-size: 36px;
@@ -240,7 +240,7 @@ p {
           Comments are for notes and won't appear in the browser.
         </p>
 
-        <CodeBlock lang="CSS" langIcon="fab fa-css3-alt">
+        <CodeBlock lang="CSS" langIcon="css3">
 {`/* This is a comment - safe for your secrets */
 h1 {
   color: pink;
@@ -253,7 +253,7 @@ h1 {
           Complete Example (Internal CSS)
         </h2>
 
-        <CodeBlock lang="HTML with CSS" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML with CSS" langIcon="html5">
 {`<!DOCTYPE html>
 <html lang="en">
   <head>

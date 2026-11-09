@@ -72,7 +72,7 @@ export default function Js6SolutionPage() {
           <li>Handle errors properly</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const statusText = document.querySelector("#status");
 const card       = document.querySelector(".card");
 
@@ -118,7 +118,7 @@ fetchUser();`}
           <li>Click button → fetch new data</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const refreshBtn = document.querySelector("#refreshBtn");
 
 refreshBtn.addEventListener("click", () => {
@@ -141,7 +141,7 @@ refreshBtn.addEventListener("click", () => {
           <li>Render filtered data</li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const genderSelect = document.querySelector("#gender");
 
 async function fetchUserByGender() {

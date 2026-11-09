@@ -69,7 +69,7 @@ export default function Js4Page() {
           A function is a reusable block of logic.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function sayHello() {
   console.log("Hello world 👋");
 }
@@ -91,7 +91,7 @@ sayHello();`}
           Function Declaration
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function greet() {
   console.log("Hi!");
 }`}
@@ -106,7 +106,7 @@ sayHello();`}
           Function Expression
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const greet = function() {
   console.log("Hi!");
 };`}
@@ -128,7 +128,7 @@ sayHello();`}
           Cleaner. Shorter. Modern.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const greet = () => {
   console.log("Hello!");
 };`}
@@ -138,7 +138,7 @@ sayHello();`}
           Ultra-short version:
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const greet = () => console.log("Hello!");`}
         </CodeBlock>
 
@@ -157,7 +157,7 @@ sayHello();`}
           With <code>return</code>, it gives results.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function add(a, b) {
   return a + b;
 }
@@ -176,7 +176,7 @@ console.log(result);`}
           Parameters & Default Values
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function greet(name) {
   console.log("Hello " + name);
 }
@@ -188,7 +188,7 @@ greet("Syfa");`}
           Default parameter:
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function greet(name = "Guest") {
   console.log("Hello " + name);
 }
@@ -210,7 +210,7 @@ greet();`}
           Global Scope
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let name = "Syfa";
 
 function showName() {
@@ -226,7 +226,7 @@ function showName() {
           Local Scope
         </h3>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function showAge() {
   let age = 20;
   console.log(age);
@@ -243,7 +243,7 @@ function showName() {
           Mini Project — Simple Calculator
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`function calculate(a, b, operator) {
   if (operator === "+") return a + b;
   if (operator === "-") return a - b;
@@ -267,7 +267,7 @@ console.log(calculate(10, 5, "*"));`}
           Mini Project — Random Quote Generator
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const quotes = [
   "Stay hungry, stay foolish.",
   "Code. Sleep. Repeat.",

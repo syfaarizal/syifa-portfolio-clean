@@ -48,7 +48,7 @@ export default function Day2Page() {
 
         <p>The goal was to ask for a birth year and calculate the user's age automatically.</p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`const birthYear = prompt("Enter your birth year: ");
 const birth = parseInt(birthYear);
 
@@ -71,7 +71,7 @@ console.log(\`You are \${age} years old.\`);`}
           something like this:
         </p>
 
-        <CodeBlock lang="Incorrect Example" langIcon="fab fa-js">
+        <CodeBlock lang="Incorrect Example" langIcon="js">
 {`const readline = prompt();
 const birthYear = readline.question("Enter your birth year: ");`}
         </CodeBlock>
@@ -91,7 +91,7 @@ const birthYear = readline.question("Enter your birth year: ");`}
           the birth year.
         </p>
 
-        <CodeBlock lang="Age Calculation" langIcon="fab fa-js">
+        <CodeBlock lang="Age Calculation" langIcon="js">
 {`const birthYear = prompt("Enter your birth year: ");
 const birth = parseInt(birthYear);
 
@@ -121,7 +121,7 @@ Next year you'll be \${nextYear} years old.\`);`}
         <HighlightBox>
           <p>I was curious why this line was necessary:</p>
 
-          <CodeBlock lang="Number Conversion" langIcon="fas fa-question-circle">
+          <CodeBlock lang="Number Conversion" langIcon="question">
 {`const birth = parseInt(birthYear);`}
           </CodeBlock>
 
@@ -142,13 +142,13 @@ Next year you'll be \${nextYear} years old.\`);`}
           A calculator should not only work for valid input, but also handle unexpected cases gracefully.
         </p>
 
-        <CodeBlock lang="Future Year Check" langIcon="fab fa-js">
+        <CodeBlock lang="Future Year Check" langIcon="js">
 {`if (birth > currentYear) {
   console.log("Are you from the future?");
 }`}
         </CodeBlock>
 
-        <CodeBlock lang="Invalid Input Check" langIcon="fab fa-js">
+        <CodeBlock lang="Invalid Input Check" langIcon="js">
 {`if (isNaN(birth)) {
   console.log("Invalid input. Please enter a valid birth year.");
 }`}
@@ -158,7 +158,7 @@ Next year you'll be \${nextYear} years old.\`);`}
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Final Code</h2>
 
-        <CodeBlock lang="Complete Solution" langIcon="fab fa-js">
+        <CodeBlock lang="Complete Solution" langIcon="js">
 {`const birthYear = prompt("Enter your birth year: ");
 const birth = parseInt(birthYear);
 

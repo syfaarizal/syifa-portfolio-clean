@@ -68,7 +68,7 @@ export default function Js3SolutionPage() {
           Challenge 1 — Filter Students (score &gt; 80)
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let students = [
   { name: "Adit", score: 85 },
   { name: "Bela", score: 92 },
@@ -91,7 +91,7 @@ console.log(passedStudents);`}
           Challenge 2 — Increase Prices by 10%
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let products = [
   { name: "Keyboard", price: 150000 },
   { name: "Mouse", price: 80000 },
@@ -121,7 +121,7 @@ console.log(updatedProducts);`}
           Challenge 3 — Get Admin Users
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let users = [
   { name: "Syfa", role: "admin", active: true },
   { name: "Rizal", role: "user", active: false },
@@ -143,7 +143,7 @@ console.log(admins);`}
           Bonus — Active Admins Only
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let activeAdmins = users.filter(
   u => u.role === "admin" && u.active
 );

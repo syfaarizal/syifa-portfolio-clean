@@ -1,5 +1,5 @@
 import ScrollReveal from './ScrollReveal'
-import { navigateWithTransition } from '../lib/navigation'
+import { TransitionLink } from '../lib/transition-link'
 
 const ArrowIcon = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -10,7 +10,7 @@ const ArrowIcon = () => (
 const posts = [
   {
     id: 1,
-    img:  '/assets/blog/blog-day1.png',
+    img:  '/assets/blog/blog-day1.webp',
     title: 'Day 1: Print Name and Status',
     desc: 'Today I learned about template literals in JavaScript...',
     date: 'June 5, 2025',
@@ -19,7 +19,7 @@ const posts = [
   },
   {
     id: 2,
-    img: '/assets/blog/blog-day2.png',
+    img: '/assets/blog/blog-day2.webp',
     title: 'Day 2: Simple Age Calculator',
     desc: 'Today\'s challenge really made my brain curl...',
     date: 'June 6, 2025',
@@ -28,7 +28,7 @@ const posts = [
   },
   {
     id: 3,
-    img: '/assets/blog/blog-day3.png',
+    img: '/assets/blog/blog-day3.webp',
     title: 'Day 3: Interactive Calculator',
     desc: 'Day 3 of this coding challenge really made me...',
     date: 'June 9, 2025',
@@ -50,9 +50,8 @@ export default function Blog() {
               My blog in learning, building and growing.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => navigateWithTransition('/blog')}
+          <TransitionLink
+            href="/blog"
             className="group flex items-center gap-2 self-start font-sans font-medium text-burgundy transition-all duration-200 hover:gap-2.5 lg:pb-2"
           >
             <span className="flex items-center gap-2">
@@ -71,7 +70,7 @@ export default function Blog() {
             <span className="transition-transform duration-200 group-hover:translate-x-0.5">
               <ArrowIcon />
             </span>
-          </button>
+          </TransitionLink>
         </div>
       </ScrollReveal>
 
@@ -98,16 +97,15 @@ export default function Blog() {
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 {path ? (
-                  <button
-                    type="button"
-                    onClick={() => navigateWithTransition(path)}
+                  <TransitionLink
+                    href={path}
                     className="flex items-center gap-2 font-sans text-[0.9rem] font-medium text-burgundy transition-transform duration-200 hover:translate-x-0.5"
                   >
                     Read more
                     <span className="transition-transform duration-200 group-hover:translate-x-1">
                       <ArrowIcon />
                     </span>
-                  </button>
+                  </TransitionLink>
                 ) : (
                   <span className="flex items-center gap-2 font-sans text-[0.9rem] font-medium text-burgundy">
                     Read more

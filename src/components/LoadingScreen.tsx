@@ -130,7 +130,7 @@ export default function LoadingScreen({ onComplete, onExited }: LoadingScreenPro
             background: 'rgba(17,24,39,0.04)',
           }}
         >
-            <img src="/assets/logo-libr.png" alt="Logo LIBR" className="h-10 w-10 object-contain" />
+            <img src="/assets/logo-libr.webp" alt="Logo LIBR" className="h-10 w-10 object-contain" />
         </div>
 
         <div className="relative flex h-[3.5rem] w-[16rem] items-center justify-center overflow-hidden">

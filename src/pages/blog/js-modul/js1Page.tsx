@@ -104,7 +104,7 @@ export default function Js1Page() {
           1. Inline JavaScript
         </h3>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<button onclick="alert('Hello!')">Click me</button>`}
         </CodeBlock>
 
@@ -116,7 +116,7 @@ export default function Js1Page() {
           2. Internal JavaScript
         </h3>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<script>
   console.log("Hello from internal JS!");
 </script>`}
@@ -126,7 +126,7 @@ export default function Js1Page() {
           3. External JavaScript (Best Practice)
         </h3>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<script src="script.js"></script>`}
         </CodeBlock>
 
@@ -145,7 +145,7 @@ export default function Js1Page() {
           to you.
         </p>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`console.log("Testing... 1 2 3");`}
         </CodeBlock>
 
@@ -175,7 +175,7 @@ export default function Js1Page() {
           </li>
         </ul>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let age = 20;
 const name = "Syfa";
 
@@ -235,7 +235,7 @@ name = "Budi"; // error 🚫`}
           Basic Operators
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let a = 10;
 let b = 3;
 
@@ -256,7 +256,7 @@ console.log(a % b);`}
           Your First Mini Program
         </h2>
 
-        <CodeBlock lang="JavaScript" langIcon="fab fa-js">
+        <CodeBlock lang="JavaScript" langIcon="js">
 {`let name = "Syfa";
 let age = 20;
 

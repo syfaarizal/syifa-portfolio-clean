@@ -70,7 +70,7 @@ export default function Html1Page() {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Basic HTML Terms</h2>
 
-        <CodeBlock lang="HTML Example" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML Example" langIcon="html5">
 {`<p>Hello World</p>`}
         </CodeBlock>
 
@@ -83,7 +83,7 @@ export default function Html1Page() {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Meta Tags</h2>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">`}
         </CodeBlock>
@@ -97,7 +97,7 @@ export default function Html1Page() {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Text Formatting</h2>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<b>Bold</b>
 <i>Italic</i>
 <u>Underline</u>`}
@@ -111,7 +111,7 @@ export default function Html1Page() {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Anchor Tags</h2>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<a href="https://google.com" target="_blank">
   Search on Google
 </a>`}
@@ -125,7 +125,7 @@ export default function Html1Page() {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Images</h2>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<img src="image.jpg" alt="Cute Cat Picture">`}
         </CodeBlock>
 
@@ -138,7 +138,7 @@ export default function Html1Page() {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Tables</h2>
 
-        <CodeBlock lang="HTML" langIcon="fab fa-html5">
+        <CodeBlock lang="HTML" langIcon="html5">
 {`<table>
   <tr>
     <th>Name</th>

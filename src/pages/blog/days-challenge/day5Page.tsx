@@ -45,7 +45,7 @@ export default function Day5Page() {
           while exploring loops, validation, and some creative enhancements.
         </p>
 
-        <CodeBlock lang="Example Output" langIcon="fab fa-js">
+        <CodeBlock lang="Example Output" langIcon="js">
 {`1. Syifa Fauziyah Arizal
 2. Syifa Fauziyah Arizal
 3. Syifa Fauziyah Arizal`}
@@ -64,7 +64,7 @@ export default function Day5Page() {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">First Attempt</h2>
 
-        <CodeBlock lang="Initial Implementation" langIcon="fab fa-js">
+        <CodeBlock lang="Initial Implementation" langIcon="js">
 {`const input = prompt("How many times do you want to print your name? ");
 
 for (let i = 1; i <= input; i++) {
@@ -78,7 +78,7 @@ for (let i = 1; i <= input; i++) {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Input Validation</h2>
 
-        <CodeBlock lang="Improved Version" langIcon="fab fa-js">
+        <CodeBlock lang="Improved Version" langIcon="js">
 {`const input = Number(prompt("How many times do you want to print your name? "));
 
 if (!isNaN(input) && input > 0) {
@@ -118,7 +118,7 @@ if (!isNaN(input) && input > 0) {
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Using Arrays and Modulus</h2>
 
-        <CodeBlock lang="Arrays Setup" langIcon="fab fa-js">
+        <CodeBlock lang="Arrays Setup" langIcon="js">
 {`const emojis = ["🔥", "💡", "🌱", "🚀"];
 const motivation = [
   "Keep going!",
@@ -138,7 +138,7 @@ const motivation = [
       <section>
         <h2 className="mt-6 mb-1 font-bold text-[1.8rem]">Final Solution</h2>
 
-        <CodeBlock lang="Complete Solution" langIcon="fab fa-js">
+        <CodeBlock lang="Complete Solution" langIcon="js">
 {`const input = Number(prompt("How many times do you want to print your name? "));
 
 const emojis = ["🔥", "💡", "🌱", "🚀", "🎯", "💪", "🧠", "✨", "🔧", "🎉"];
