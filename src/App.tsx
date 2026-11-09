@@ -83,6 +83,9 @@ const jsModuleRoutes: BlogRoute[] = [
 
 const blogRoutes: BlogRoute[] = [...dayChallengeRoutes, ...htmlModuleRoutes, ...cssModuleRoutes, ...jsModuleRoutes]
 
+// Blog is dormant (no posts since 2025) — hidden from the landing page but kept reachable at /blog
+const SHOW_BLOG_SECTION = false
+
 function App() {
   const [locationKey, setLocationKey] = useState(() => `${window.location.pathname}${window.location.hash}`)
   const [loadingDone, setLoadingDone] = useState(false)
@@ -162,13 +165,15 @@ function App() {
                 </div>
               </section>
 
-              <section className="bg-white pb-20">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                  <ScrollReveal direction="down" className="mt-4" delay={320}>
-                    <Blog />
-                  </ScrollReveal>
-                </div>
-              </section>
+              {SHOW_BLOG_SECTION && (
+                <section className="bg-white pb-20">
+                  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <ScrollReveal direction="down" className="mt-4" delay={320}>
+                      <Blog />
+                    </ScrollReveal>
+                  </div>
+                </section>
+              )}
 
               <ScrollReveal direction="up" delay={380}>
                 <Contact />

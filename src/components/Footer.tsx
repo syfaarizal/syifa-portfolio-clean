@@ -48,10 +48,7 @@ const navLinks = [
   { label: 'Contact', href: '/#contact' },
 ]
 
-const projectLinks = [
-  { label: 'Projects', href: '/projects' },
-  { label: 'Blog', href: '/#blog' },
-]
+const projectLinks = [{ label: 'Projects', href: '/projects' }]
 
 const socialIcons = [
   { Icon: GithubIcon, href: 'https://github.com/syfaarizal', label: 'GitHub' },
@@ -159,7 +156,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 text-center sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:text-left">
           <p className="font-sans text-xs text-white/40">© 2026 LIBR. All rights reserved.</p>
           <p className="font-sans text-xs text-white/40">
-            Built with <span className="text-red-400">♥</span> by Syifa Fauziyah Arizal
+            Built with <span className="text-red-400">♥</span> by Syifa Arizal
           </p>
         </div>
       </div>

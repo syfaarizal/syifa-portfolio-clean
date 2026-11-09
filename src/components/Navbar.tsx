@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { scrollToSection } from '../lib/navigation'
 
-const navItems = ['Home', 'About', 'Skills', 'Projects', 'Blog', 'Contact'] as const
+const navItems = ['Home', 'About', 'Skills', 'Projects', 'Contact'] as const
 
 const LogoIcon = () => (
   <img src="/assets/logo-libr.png" alt="LIBR Logo" className="h-11 w-11 object-contain" />
