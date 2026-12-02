@@ -124,6 +124,8 @@ function ProjectCard({ project, onDetail }: { project: Project; onDetail: (proje
 
 export default function ProjectsPage({ initialSlug }: { initialSlug?: string } = {}) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(() => projects.find((item) => item.slug === initialSlug) ?? null)
+  const [portalReady, setPortalReady] = useState(false)
+  useEffect(() => { setPortalReady(true) }, [])
   useEffect(() => { setSelectedProject(projects.find((item) => item.slug === initialSlug) ?? null) }, [initialSlug])
   useEffect(() => {
     if (!selectedProject) return
@@ -175,7 +177,7 @@ export default function ProjectsPage({ initialSlug }: { initialSlug?: string } =
         </section>
       </main>
 
-      {selectedProject ? createPortal(
+      {selectedProject && portalReady ? createPortal(
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 px-3 py-3 backdrop-blur-sm sm:px-6 sm:py-6" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null) }}>
           <section role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#E8DDD9] bg-white shadow-[0_30px_100px_rgba(0,0,0,0.35)] sm:max-h-[calc(100dvh-3rem)] sm:rounded-[28px]">
             <header className="flex shrink-0 items-start justify-between gap-4 border-b border-[#EFE7E4] px-5 py-4 sm:px-8 sm:py-6">
